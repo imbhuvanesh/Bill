@@ -1385,6 +1385,10 @@
       window.print();
     });
 
+    window.addEventListener('beforeprint', () => {
+      els.a4PrintRoot.innerHTML = buildA4Markup(state);
+    });
+
     // Reset
     els.headerResetBtn.addEventListener('click', () => resetToFreshQuotation(false));
     els.newQuoteFromHistoryBtn.addEventListener('click', () => resetToFreshQuotation(true));
