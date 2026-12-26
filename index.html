@@ -407,69 +407,15 @@
         </article>
 
         <!-- 7. Signature Section -->
-        <article class="bento-card bento-card--white">
-          <div class="card-header">
-            <div>
-              <h2 class="section-heading">7. SIGNATURES</h2>
-              <p class="card-hint">Upload optional digital signatures for PDF</p>
-            </div>
-            <span class="step-pill">07</span>
-          </div>
-
-          <div class="signature-grid">
-            <!-- Service Provider Signature -->
-            <div class="signature-box">
-              <div class="signature-box-head">
-                <h3 class="card-title">Service Provider</h3>
-                <span class="opt">Optional upload</span>
-              </div>
-              <input type="text" id="providerSignName" class="pill-input mb-sm" placeholder="Provider Signatory Name" />
-              <div id="providerSignPreview" class="sign-preview is-empty">
-                <span>No digital signature uploaded</span>
-              </div>
-              <div class="sign-actions">
-                <label class="pill-btn pill-btn--outline pill-btn--sm file-upload-label">
-                  <i data-lucide="upload"></i>
-                  <span>Upload Sign</span>
-                  <input type="file" id="providerSignUpload" accept="image/*" hidden />
-                </label>
-                <button type="button" id="clearProviderSignBtn" class="icon-btn icon-btn--danger is-hidden"
-                  title="Remove provider signature" aria-label="Remove provider signature">
-                  <i data-lucide="trash-2"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Client Signature -->
-            <div class="signature-box">
-              <div class="signature-box-head">
-                <h3 class="card-title">Client Signature</h3>
-                <span class="opt">Optional upload</span>
-              </div>
-              <input type="text" id="clientSignName" class="pill-input mb-sm" placeholder="Client Signatory Name" />
-              <div id="clientSignPreview" class="sign-preview is-empty">
-                <span>Client approval block on PDF</span>
-              </div>
-              <div class="sign-actions">
-                <label class="pill-btn pill-btn--outline pill-btn--sm file-upload-label">
-                  <i data-lucide="upload"></i>
-                  <span>Upload Sign</span>
-                  <input type="file" id="clientSignUpload" accept="image/*" hidden />
-                </label>
-                <button type="button" id="clearClientSignBtn" class="icon-btn icon-btn--danger is-hidden"
-                  title="Remove client signature" aria-label="Remove client signature">
-                  <i data-lucide="trash-2"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
         <!-- Generate Quotation CTA -->
         <div class="cta-bar">
           <button type="button" id="generateQuoteBtn" class="pill-btn pill-btn--dark pill-btn--lg pill-btn--block">
-
+            <i data-lucide="sparkles"></i>
             <span>GENERATE &amp; PREVIEW QUOTATION</span>
+          </button>
+          <button type="button" id="quickDownloadPdfBtn" class="pill-btn pill-btn--white pill-btn--lg pill-btn--block">
+            <i data-lucide="download"></i>
+            <span>DOWNLOAD A4 PDF</span>
           </button>
         </div>
       </section>
@@ -491,7 +437,7 @@
           <div class="action-grid">
             <button type="button" id="downloadPdfBtn" class="pill-btn pill-btn--dark">
               <i data-lucide="download"></i>
-              <span>Download PDF</span>
+              <span>Download A4 PDF</span>
             </button>
             <button type="button" id="shareWhatsappBtn" class="pill-btn pill-btn--white">
               <i data-lucide="message-circle"></i>

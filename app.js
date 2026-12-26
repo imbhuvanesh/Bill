@@ -159,16 +159,8 @@
     addTermBtn: $('addTermBtn'),
     resetTermsBtn: $('resetTermsBtn'),
 
-    providerSignName: $('providerSignName'),
-    providerSignPreview: $('providerSignPreview'),
-    providerSignUpload: $('providerSignUpload'),
-    clearProviderSignBtn: $('clearProviderSignBtn'),
-    clientSignName: $('clientSignName'),
-    clientSignPreview: $('clientSignPreview'),
-    clientSignUpload: $('clientSignUpload'),
-    clearClientSignBtn: $('clearClientSignBtn'),
-
     generateQuoteBtn: $('generateQuoteBtn'),
+    quickDownloadPdfBtn: $('quickDownloadPdfBtn'),
     backToEditBtn: $('backToEditBtn'),
     downloadPdfBtn: $('downloadPdfBtn'),
     shareWhatsappBtn: $('shareWhatsappBtn'),
@@ -284,10 +276,6 @@
       quotationValidity: 15,
       additionalNotes: '',
       terms: [...tpl.terms],
-      providerSignName: '',
-      providerSignDataUrl: '',
-      clientSignName: '',
-      clientSignDataUrl: '',
       updatedAt: new Date().toISOString()
     };
   }
@@ -449,12 +437,6 @@
     els.advancePercent.value = state.advancePercent ?? 50;
     els.additionalNotes.value = state.additionalNotes || '';
 
-    // Signatures
-    els.providerSignName.value = state.providerSignName || '';
-    els.clientSignName.value = state.clientSignName || '';
-    renderSignaturePreview('provider');
-    renderSignaturePreview('client');
-
     renderServicesList();
     renderTermsList();
     updatePricingUI();
@@ -548,23 +530,6 @@
     refreshIcons();
   }
 
-  function renderSignaturePreview(role) {
-    const isProvider = role === 'provider';
-    const dataUrl = isProvider ? state.providerSignDataUrl : state.clientSignDataUrl;
-    const previewEl = isProvider ? els.providerSignPreview : els.clientSignPreview;
-    const clearBtn = isProvider ? els.clearProviderSignBtn : els.clearClientSignBtn;
-
-    if (dataUrl) {
-      previewEl.classList.remove('is-empty');
-      previewEl.innerHTML = `<img src="${dataUrl}" alt="${isProvider ? 'Service provider' : 'Client'} signature" />`;
-      clearBtn.classList.remove('is-hidden');
-    } else {
-      previewEl.classList.add('is-empty');
-      previewEl.innerHTML = `<span>${isProvider ? 'No digital signature uploaded' : 'Client approval block on PDF'}</span>`;
-      clearBtn.classList.add('is-hidden');
-    }
-  }
-
   function updatePricingUI() {
     const calc = calculateTotals();
     els.subtotalDisplay.textContent = formatINR(calc.subtotal);
@@ -601,42 +566,6 @@
     syncFormFromState();
     saveDraft();
     showToast(`Loaded ${tpl.label} template`);
-  }
-
-  /* -------------------- Signature Image Compression -------------------- */
-  function handleSignatureFile(file, role) {
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      showToast('Please select an image file (PNG, JPG, WebP).');
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (evt) => {
-      const img = new Image();
-      img.onload = () => {
-        const maxW = 480;
-        const maxH = 200;
-        const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(img.width * ratio));
-        canvas.height = Math.max(1, Math.round(img.height * ratio));
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const compressed = canvas.toDataURL('image/png');
-
-        if (role === 'provider') {
-          state.providerSignDataUrl = compressed;
-        } else {
-          state.clientSignDataUrl = compressed;
-        }
-        renderSignaturePreview(role);
-        scheduleAutosave();
-        showToast('Digital signature uploaded');
-      };
-      img.src = evt.target.result;
-    };
-    reader.readAsDataURL(file);
   }
 
   /* -------------------- Validation -------------------- */
@@ -719,9 +648,6 @@
       .filter((t) => t.trim())
       .map((t) => `<li>${escapeHTML(t)}</li>`)
       .join('');
-
-    const providerName = q.providerSignName?.trim() || q.preparedBy?.trim() || 'Service Provider';
-    const clientSignLabel = q.clientSignName?.trim() || q.clientName?.trim() || 'Client';
 
     return `
       <div class="a4-sheet">
@@ -815,21 +741,9 @@
             : ''
         }
 
-        <footer class="a4-signatures">
-          <div class="a4-sign-block">
-            <div class="a4-sign-img-wrap">
-              ${q.providerSignDataUrl ? `<img src="${q.providerSignDataUrl}" alt="Provider signature" />` : ''}
-            </div>
-            <strong>${escapeHTML(providerName)}</strong>
-            <div>Service Provider Signature</div>
-          </div>
-          <div class="a4-sign-block">
-            <div class="a4-sign-img-wrap">
-              ${q.clientSignDataUrl ? `<img src="${q.clientSignDataUrl}" alt="Client signature" />` : ''}
-            </div>
-            <strong>${escapeHTML(clientSignLabel)}</strong>
-            <div>Client Acceptance Signature</div>
-          </div>
+        <footer class="a4-footer-bar">
+          <span><strong>${escapeHTML(q.quoteNumber)}</strong> • Prepared by ${escapeHTML(q.preparedBy || 'Freelancer / Studio')}</span>
+          <span>Valid for ${escapeHTML(q.quotationValidity || 15)} days from ${escapeHTML(formatDisplayDate(q.quoteDate))}</span>
         </footer>
       </div>
     `;
@@ -901,12 +815,27 @@
       throw new Error('PDF libraries unavailable');
     }
 
+    const sheetHeight = Math.max(1123, sheetEl.scrollHeight);
     const canvas = await window.html2canvas(sheetEl, {
       scale: 2,
       useCORS: true,
       backgroundColor: '#FFFFFF',
       width: 794,
-      windowWidth: 794
+      height: sheetHeight,
+      windowWidth: 794,
+      windowHeight: sheetHeight,
+      scrollX: 0,
+      scrollY: 0,
+      x: 0,
+      y: 0,
+      onclone: (clonedDoc) => {
+        const root = clonedDoc.getElementById('a4PrintRoot');
+        if (root) {
+          root.style.position = 'static';
+          root.style.left = '0';
+          root.style.top = '0';
+        }
+      }
     });
 
     const { jsPDF } = window.jspdf;
@@ -917,17 +846,21 @@
     const imgData = canvas.toDataURL('image/jpeg', 0.95);
     const imgHeight = (canvas.height * pageWidth) / canvas.width;
 
-    let heightLeft = imgHeight;
-    let position = 0;
+    if (imgHeight <= pageHeight + 2) {
+      pdf.addImage(imgData, 'JPEG', 0, 0, pageWidth, Math.min(pageHeight, imgHeight));
+    } else {
+      let heightLeft = imgHeight;
+      let position = 0;
 
-    pdf.addImage(imgData, 'JPEG', 0, position, pageWidth, imgHeight);
-    heightLeft -= pageHeight;
-
-    while (heightLeft > 2) {
-      position = heightLeft - imgHeight;
-      pdf.addPage();
       pdf.addImage(imgData, 'JPEG', 0, position, pageWidth, imgHeight);
       heightLeft -= pageHeight;
+
+      while (heightLeft > 2) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', 0, position, pageWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
     }
 
     const safeClient = (q.clientName || 'Client').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
@@ -1107,13 +1040,9 @@
       return;
     }
     const preservedPreparedBy = state.preparedBy || '';
-    const preservedSignName = state.providerSignName || '';
-    const preservedSignImg = state.providerSignDataUrl || '';
 
     state = createDefaultQuotation(state.category);
     state.preparedBy = preservedPreparedBy;
-    state.providerSignName = preservedSignName;
-    state.providerSignDataUrl = preservedSignImg;
 
     clearValidationErrors();
     syncFormFromState();
@@ -1158,8 +1087,6 @@
     bindInput(els.deliveryTimeline, 'deliveryTimeline');
     bindInput(els.quotationValidity, 'quotationValidity', true);
     bindInput(els.additionalNotes, 'additionalNotes');
-    bindInput(els.providerSignName, 'providerSignName');
-    bindInput(els.clientSignName, 'clientSignName');
 
     els.regenQuoteNumBtn.addEventListener('click', () => {
       state.quoteNumber = generateQuoteNumber();
@@ -1344,36 +1271,20 @@
       showToast('Restored default terms');
     });
 
-    // Signatures
-    els.providerSignUpload.addEventListener('change', (e) => {
-      handleSignatureFile(e.target.files[0], 'provider');
-      e.target.value = '';
-    });
-
-    els.clientSignUpload.addEventListener('change', (e) => {
-      handleSignatureFile(e.target.files[0], 'client');
-      e.target.value = '';
-    });
-
-    els.clearProviderSignBtn.addEventListener('click', () => {
-      state.providerSignDataUrl = '';
-      renderSignaturePreview('provider');
-      scheduleAutosave();
-    });
-
-    els.clearClientSignBtn.addEventListener('click', () => {
-      state.clientSignDataUrl = '';
-      renderSignaturePreview('client');
-      scheduleAutosave();
-    });
-
-    // Generate & Preview
+    // Generate, Preview & Quick A4 PDF Download
     els.generateQuoteBtn.addEventListener('click', () => {
       if (!validateQuotation()) return;
       saveDraft();
       saveCurrentToHistory();
       switchView('preview');
       showToast('Quotation generated & saved!');
+    });
+
+    els.quickDownloadPdfBtn.addEventListener('click', () => {
+      if (!validateQuotation()) return;
+      saveDraft();
+      saveCurrentToHistory();
+      handleDownloadPdf(state);
     });
 
     els.backToEditBtn.addEventListener('click', () => switchView('create'));

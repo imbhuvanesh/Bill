@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bill-v3';
+const CACHE_NAME = 'bill-v4';
 const ASSETS = [
   './',
   './index.html',

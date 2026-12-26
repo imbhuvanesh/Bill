@@ -907,61 +907,11 @@ textarea {
   min-width: 0;
 }
 
-/* Signatures */
-.signature-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.signature-box {
-  background: var(--surface-muted);
-  border: var(--border-thin);
-  border-radius: 20px;
-  padding: 14px;
-}
-
-.signature-box-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.sign-preview {
-  height: 92px;
-  border-radius: 16px;
-  border: 1.5px dashed rgba(32, 32, 32, 0.35);
-  background: var(--surface-white);
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  margin-bottom: 10px;
-  overflow: hidden;
-  text-align: center;
-  font-size: 0.78rem;
-  color: rgba(32, 32, 32, 0.6);
-}
-
-.sign-preview img {
-  max-width: 100%;
-  max-height: 76px;
-  object-fit: contain;
-}
-
-.sign-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.file-upload-label {
-  flex: 1;
-}
-
 .cta-bar {
   padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 /* Preview View */
@@ -1226,33 +1176,15 @@ textarea {
   gap: 3px;
 }
 
-.a4-signatures {
+.a4-footer-bar {
   margin-top: auto;
   padding-top: 12px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.a4-sign-block {
   border-top: 1.5px solid #202020;
-  padding-top: 8px;
-  font-size: 12px;
-}
-
-.a4-sign-img-wrap {
-  height: 58px;
   display: flex;
-  align-items: flex-end;
-  margin-bottom: 6px;
-}
-
-.a4-sign-img-wrap img {
-  max-height: 54px;
-  max-width: 180px;
-  object-fit: contain;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: #444444;
 }
 
 /* History View */
@@ -1481,10 +1413,6 @@ textarea {
 
   .add-row-box--single .pill-input {
     flex: 1;
-  }
-
-  .signature-grid {
-    grid-template-columns: 1fr 1fr;
   }
 
   .action-grid {
