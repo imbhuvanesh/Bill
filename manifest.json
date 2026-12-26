@@ -1,0 +1,16 @@
+{
+  "name": "Bill — Freelance Quotation Maker",
+  "short_name": "Bill",
+  "description": "Mobile-first freelance quotation maker with instant A4 PDF export and WhatsApp sharing.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F0EEE2",
+  "theme_color": "#202020",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23202020'/%3E%3Crect x='18' y='18' width='92' height='92' rx='20' fill='%23CBDC83'/%3E%3Cpath d='M42 48h44M42 64h44M42 80h28' stroke='%23202020' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml"
+    }
+  ]
+}

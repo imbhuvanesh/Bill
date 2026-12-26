@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#202020" />
+  <meta name="description"
+    content="Create, customise, and share professional A4 freelance quotations directly from your phone." />
+  <title>Bill — Freelance Quotation Maker</title>
+  <link rel="icon" href="data:," />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <i data-lucide="file-text"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">BILL</h1>
+          <p class="brand-subtitle">Mobile Quotation Studio</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="autosaveBadge" class="status-pill" aria-live="polite">
+          <i data-lucide="check-circle-2"></i>
+          <span>Saved</span>
+        </span>
+        <button type="button" id="headerResetBtn" class="icon-btn icon-btn--light" title="Reset form"
+          aria-label="Reset form">
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      <!-- ==================== CREATE / EDIT VIEW ==================== -->
+      <section id="viewCreate" class="view-panel is-active" aria-label="Create Quotation">
+        <!-- Bento Hero Summary Strip -->
+        <div class="bento-stack">
+          <article class="bento-card bento-card--hero">
+            <div class="hero-top">
+              <span class="pill-tag pill-tag--dark">
+                <i data-lucide="sparkles"></i>
+                <span id="heroCategoryBadge">WEBSITE DEVELOPMENT</span>
+              </span>
+              <span id="heroQuoteNumber" class="pill-tag pill-tag--ivory">QT-2026-001</span>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <p class="metric-label">ESTIMATED TOTAL</p>
+                <p id="heroTotalAmount" class="metric-value">₹0</p>
+              </div>
+              <div class="hero-advance-box">
+                <span class="metric-label">ADVANCE</span>
+                <span id="heroAdvanceAmount" class="metric-subvalue">₹0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1. Service Category Selector (Stacked overlapping Bento Cards) -->
+          <article class="bento-card bento-card--overlap bento-card--white">
+            <div class="card-header">
+              <div>
+                <h2 class="section-heading">1. SERVICE CATEGORY</h2>
+                <p class="card-hint">Tap a card to load its services &amp; terms template</p>
+              </div>
+              <span class="step-pill">01</span>
+            </div>
+
+            <div class="category-grid" role="radiogroup" aria-label="Service Category">
+              <button type="button" class="category-card category-card--website is-selected" data-category="website"
+                role="radio" aria-checked="true">
+                <div class="category-card-top">
+                  <span class="icon-circle icon-circle--dark-on-color">
+                    <i data-lucide="globe"></i>
+                  </span>
+                  <span class="category-check" aria-hidden="true">
+                    <i data-lucide="check"></i>
+                  </span>
+                </div>
+                <h3 class="card-title">Website Development</h3>
+                <p class="category-meta">5 core deliverables</p>
+              </button>
+
+              <button type="button" class="category-card category-card--app" data-category="app" role="radio"
+                aria-checked="false">
+                <div class="category-card-top">
+                  <span class="icon-circle icon-circle--dark">
+                    <i data-lucide="smartphone"></i>
+                  </span>
+                  <span class="category-check" aria-hidden="true">
+                    <i data-lucide="check"></i>
+                  </span>
+                </div>
+                <h3 class="card-title">App Development</h3>
+                <p class="category-meta">Android, iOS &amp; Windows</p>
+              </button>
+
+              <button type="button" class="category-card category-card--video" data-category="video" role="radio"
+                aria-checked="false">
+                <div class="category-card-top">
+                  <span class="icon-circle icon-circle--dark-on-color">
+                    <i data-lucide="clapperboard"></i>
+                  </span>
+                  <span class="category-check" aria-hidden="true">
+                    <i data-lucide="check"></i>
+                  </span>
+                </div>
+                <h3 class="card-title">Video Editing</h3>
+                <p class="category-meta">6 production items</p>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2. Basic Information -->
+        <article class="bento-card bento-card--white">
+          <div class="card-header">
+            <div>
+              <h2 class="section-heading">2. BASIC INFORMATION</h2>
+              <p class="card-hint">Quotation metadata &amp; client details</p>
+            </div>
+            <span class="step-pill">02</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="quoteNumber" class="field-label">Quotation Number <span class="req">*</span></label>
+              <div class="input-with-btn">
+                <input type="text" id="quoteNumber" class="pill-input" placeholder="QT-2026-001" required />
+                <button type="button" id="regenQuoteNumBtn" class="icon-btn icon-btn--ivory"
+                  title="Generate new quotation number" aria-label="Generate new quotation number">
+                  <i data-lucide="refresh-cw"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="quoteDate" class="field-label">Quotation Date <span class="req">*</span></label>
+              <input type="date" id="quoteDate" class="pill-input" required />
+            </div>
+
+            <div class="field-group field-group--full">
+              <label for="preparedBy" class="field-label">Prepared By (Your Name / Studio) <span
+                  class="req">*</span></label>
+              <input type="text" id="preparedBy" class="pill-input" placeholder="e.g. Aarav Mehta Studio" required />
+            </div>
+
+            <div class="field-group">
+              <label for="clientName" class="field-label">Client Name <span class="req">*</span></label>
+              <input type="text" id="clientName" class="pill-input" placeholder="e.g. Priya Sharma" required />
+            </div>
+
+            <div class="field-group">
+              <label for="clientPhone" class="field-label">Client Phone <span class="req">*</span></label>
+              <input type="tel" id="clientPhone" class="pill-input" inputmode="tel" placeholder="+91 98765 43210"
+                required />
+            </div>
+
+            <div class="field-group">
+              <label for="clientEmail" class="field-label">Client Email <span class="opt">(Optional)</span></label>
+              <input type="email" id="clientEmail" class="pill-input" inputmode="email"
+                placeholder="client@company.com" />
+            </div>
+
+            <div class="field-group">
+              <label for="projectName" class="field-label">Project Name <span class="req">*</span></label>
+              <input type="text" id="projectName" class="pill-input" placeholder="e.g. Brand Website Redesign"
+                required />
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Category-Specific Specs & Services -->
+        <article id="servicesCard" class="bento-card bento-card--white">
+          <div class="card-header">
+            <div>
+              <span id="servicesCategoryPill" class="pill-tag pill-tag--website">WEBSITE DEVELOPMENT</span>
+              <h2 class="section-heading mt-xs">3. SCOPE &amp; SERVICES</h2>
+            </div>
+            <button type="button" id="resetTemplateServicesBtn" class="pill-btn pill-btn--outline pill-btn--sm"
+              title="Reload default services for this category">
+              <i data-lucide="rotate-cw"></i>
+              <span>Defaults</span>
+            </button>
+          </div>
+
+          <!-- App Development Platform Selection -->
+          <div id="appSpecsSection" class="specs-panel is-hidden">
+            <p class="field-label">Target Platforms <span class="req">*</span></p>
+            <div class="chip-row" role="group" aria-label="Target Platforms">
+              <button type="button" class="toggle-chip is-selected" data-platform="Android">
+                <i data-lucide="smartphone"></i>
+                <span>Android</span>
+              </button>
+              <button type="button" class="toggle-chip is-selected" data-platform="iOS">
+                <i data-lucide="tablet-smartphone"></i>
+                <span>iOS</span>
+              </button>
+              <button type="button" class="toggle-chip" data-platform="Windows">
+                <i data-lucide="monitor"></i>
+                <span>Windows</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Video Editing Specifications -->
+          <div id="videoSpecsSection" class="specs-panel is-hidden">
+            <p class="field-label">Video Production Specs</p>
+            <div class="form-grid form-grid--compact">
+              <div class="field-group">
+                <label for="videoType" class="field-label">Video Type</label>
+                <input type="text" id="videoType" class="pill-input" placeholder="e.g. Reels / YouTube / Ad" />
+              </div>
+              <div class="field-group">
+                <label for="videoCount" class="field-label">Number of Videos</label>
+                <input type="number" id="videoCount" class="pill-input" inputmode="numeric" min="1"
+                  placeholder="e.g. 5" />
+              </div>
+              <div class="field-group">
+                <label for="videoDuration" class="field-label">Video Duration</label>
+                <input type="text" id="videoDuration" class="pill-input" placeholder="e.g. 60 sec / 8 mins" />
+              </div>
+              <div class="field-group">
+                <label for="videoResolution" class="field-label">Resolution</label>
+                <select id="videoResolution" class="pill-input">
+                  <option value="1080p Full HD">1080p Full HD</option>
+                  <option value="4K UHD">4K UHD</option>
+                  <option value="1080x1920 (9:16 Vertical)">1080x1920 (9:16 Vertical)</option>
+                  <option value="2K QHD">2K QHD</option>
+                </select>
+              </div>
+              <div class="field-group field-group--full">
+                <label for="videoRevisions" class="field-label">Revision Count</label>
+                <input type="number" id="videoRevisions" class="pill-input" inputmode="numeric" min="0"
+                  placeholder="e.g. 2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Services Line Items List -->
+          <div id="servicesList" class="services-list" aria-live="polite"></div>
+
+          <!-- Add Custom Service -->
+          <div class="add-row-box">
+            <div class="add-row-inputs">
+              <input type="text" id="newServiceTitle" class="pill-input" placeholder="Custom service name..."
+                aria-label="Custom service name" />
+              <div class="currency-input-wrap">
+                <span class="currency-prefix">₹</span>
+                <input type="number" id="newServiceAmount" class="pill-input pill-input--currency" inputmode="decimal"
+                  min="0" step="any" placeholder="0" aria-label="Custom service amount" />
+              </div>
+            </div>
+            <button type="button" id="addServiceBtn" class="pill-btn pill-btn--dark">
+              <i data-lucide="plus"></i>
+              <span>Add Service</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 4. Pricing Details (Pastel Lime Green Bento Card) -->
+        <article class="bento-card bento-card--lime">
+          <div class="card-header">
+            <div>
+              <h2 class="section-heading">4. PRICING DETAILS</h2>
+              <p class="card-hint">INR (₹) live calculation</p>
+            </div>
+            <span class="step-pill step-pill--dark">₹ INR</span>
+          </div>
+
+          <div class="pricing-rows">
+            <div class="pricing-line">
+              <span>Subtotal</span>
+              <strong id="subtotalDisplay">₹0</strong>
+            </div>
+
+            <!-- Optional Discount -->
+            <div class="pricing-control">
+              <div class="pricing-control-head">
+                <label for="discountValue" class="field-label">Discount <span class="opt">(Optional)</span></label>
+                <div class="mode-switch" role="group" aria-label="Discount type">
+                  <button type="button" class="mode-btn is-active" data-discount-type="percent">%</button>
+                  <button type="button" class="mode-btn" data-discount-type="flat">₹</button>
+                </div>
+              </div>
+              <div class="pricing-control-input">
+                <input type="number" id="discountValue" class="pill-input pill-input--white" inputmode="decimal" min="0"
+                  step="any" placeholder="0" />
+                <span id="discountAmountDisplay" class="calc-badge">- ₹0</span>
+              </div>
+            </div>
+
+            <!-- Optional Tax -->
+            <div class="pricing-control">
+              <div class="pricing-control-head">
+                <label for="taxValue" class="field-label">Tax / GST <span class="opt">(Optional)</span></label>
+                <div class="mode-switch" role="group" aria-label="Tax type">
+                  <button type="button" class="mode-btn is-active" data-tax-type="percent">%</button>
+                  <button type="button" class="mode-btn" data-tax-type="flat">₹</button>
+                </div>
+              </div>
+              <div class="pricing-control-input">
+                <input type="number" id="taxValue" class="pill-input pill-input--white" inputmode="decimal" min="0"
+                  step="any" placeholder="0" />
+                <span id="taxAmountDisplay" class="calc-badge">+ ₹0</span>
+              </div>
+            </div>
+
+            <div class="pricing-total-box">
+              <div>
+                <span class="metric-label">GRAND TOTAL</span>
+                <p id="grandTotalDisplay" class="total-figure">₹0</p>
+              </div>
+              <div class="split-summary">
+                <div class="split-item">
+                  <span>Advance (<span id="advancePercentLabel">50</span>%)</span>
+                  <strong id="advanceAmountDisplay">₹0</strong>
+                </div>
+                <div class="split-item">
+                  <span>Remaining (<span id="remainingPercentLabel">50</span>%)</span>
+                  <strong id="remainingAmountDisplay">₹0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Project Details -->
+        <article class="bento-card bento-card--white">
+          <div class="card-header">
+            <div>
+              <h2 class="section-heading">5. PROJECT DETAILS</h2>
+              <p class="card-hint">Timeline, payment split &amp; validity</p>
+            </div>
+            <span class="step-pill">05</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="deliveryTimeline" class="field-label">Delivery Timeline</label>
+              <input type="text" id="deliveryTimeline" class="pill-input" placeholder="e.g. 2–3 Weeks" />
+            </div>
+
+            <div class="field-group">
+              <label for="quotationValidity" class="field-label">Quotation Validity (Days)</label>
+              <input type="number" id="quotationValidity" class="pill-input" inputmode="numeric" min="1"
+                placeholder="15" />
+            </div>
+
+            <div class="field-group">
+              <label for="advancePercent" class="field-label">Advance Payment (%)</label>
+              <input type="number" id="advancePercent" class="pill-input" inputmode="numeric" min="0" max="100"
+                value="50" />
+            </div>
+
+            <div class="field-group">
+              <label for="remainingPercent" class="field-label">Remaining Payment (%)</label>
+              <input type="number" id="remainingPercent" class="pill-input pill-input--readonly" value="50" readonly />
+            </div>
+
+            <div class="field-group field-group--full">
+              <label for="additionalNotes" class="field-label">Additional Notes <span
+                  class="opt">(Optional)</span></label>
+              <textarea id="additionalNotes" class="pill-textarea" rows="3"
+                placeholder="Any deliverables clarifications, milestones, or client instructions..."></textarea>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Terms & Conditions -->
+        <article class="bento-card bento-card--white">
+          <div class="card-header">
+            <div>
+              <h2 class="section-heading">6. TERMS &amp; CONDITIONS</h2>
+              <p class="card-hint">Auto-loaded per category; customise freely</p>
+            </div>
+            <button type="button" id="resetTermsBtn" class="pill-btn pill-btn--outline pill-btn--sm">
+              <i data-lucide="rotate-cw"></i>
+              <span>Defaults</span>
+            </button>
+          </div>
+
+          <div id="termsList" class="terms-list"></div>
+
+          <div class="add-row-box add-row-box--single">
+            <input type="text" id="newTermInput" class="pill-input" placeholder="Add a custom term or condition..."
+              aria-label="New term or condition" />
+            <button type="button" id="addTermBtn" class="pill-btn pill-btn--dark">
+              <i data-lucide="plus"></i>
+              <span>Add Term</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 7. Signature Section -->
+        <article class="bento-card bento-card--white">
+          <div class="card-header">
+            <div>
+              <h2 class="section-heading">7. SIGNATURES</h2>
+              <p class="card-hint">Upload optional digital signatures for PDF</p>
+            </div>
+            <span class="step-pill">07</span>
+          </div>
+
+          <div class="signature-grid">
+            <!-- Service Provider Signature -->
+            <div class="signature-box">
+              <div class="signature-box-head">
+                <h3 class="card-title">Service Provider</h3>
+                <span class="opt">Optional upload</span>
+              </div>
+              <input type="text" id="providerSignName" class="pill-input mb-sm" placeholder="Provider Signatory Name" />
+              <div id="providerSignPreview" class="sign-preview is-empty">
+                <span>No digital signature uploaded</span>
+              </div>
+              <div class="sign-actions">
+                <label class="pill-btn pill-btn--outline pill-btn--sm file-upload-label">
+                  <i data-lucide="upload"></i>
+                  <span>Upload Sign</span>
+                  <input type="file" id="providerSignUpload" accept="image/*" hidden />
+                </label>
+                <button type="button" id="clearProviderSignBtn" class="icon-btn icon-btn--danger is-hidden"
+                  title="Remove provider signature" aria-label="Remove provider signature">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Client Signature -->
+            <div class="signature-box">
+              <div class="signature-box-head">
+                <h3 class="card-title">Client Signature</h3>
+                <span class="opt">Optional upload</span>
+              </div>
+              <input type="text" id="clientSignName" class="pill-input mb-sm" placeholder="Client Signatory Name" />
+              <div id="clientSignPreview" class="sign-preview is-empty">
+                <span>Client approval block on PDF</span>
+              </div>
+              <div class="sign-actions">
+                <label class="pill-btn pill-btn--outline pill-btn--sm file-upload-label">
+                  <i data-lucide="upload"></i>
+                  <span>Upload Sign</span>
+                  <input type="file" id="clientSignUpload" accept="image/*" hidden />
+                </label>
+                <button type="button" id="clearClientSignBtn" class="icon-btn icon-btn--danger is-hidden"
+                  title="Remove client signature" aria-label="Remove client signature">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Generate Quotation CTA -->
+        <div class="cta-bar">
+          <button type="button" id="generateQuoteBtn" class="pill-btn pill-btn--dark pill-btn--lg pill-btn--block">
+
+            <span>GENERATE &amp; PREVIEW QUOTATION</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== PREVIEW & EXPORT VIEW ==================== -->
+      <section id="viewPreview" class="view-panel" aria-label="Quotation Preview">
+        <div class="bento-card bento-card--yellow preview-toolbar-card">
+          <div class="preview-toolbar-top">
+            <div>
+              <span class="pill-tag pill-tag--dark">READY TO SHARE</span>
+              <h2 class="section-heading mt-xs">QUOTATION PREVIEW</h2>
+            </div>
+            <button type="button" id="backToEditBtn" class="pill-btn pill-btn--white pill-btn--sm">
+              <i data-lucide="pencil"></i>
+              <span>Edit</span>
+            </button>
+          </div>
+
+          <div class="action-grid">
+            <button type="button" id="downloadPdfBtn" class="pill-btn pill-btn--dark">
+              <i data-lucide="download"></i>
+              <span>Download PDF</span>
+            </button>
+            <button type="button" id="shareWhatsappBtn" class="pill-btn pill-btn--white">
+              <i data-lucide="message-circle"></i>
+              <span>WhatsApp</span>
+            </button>
+            <button type="button" id="nativeShareBtn" class="pill-btn pill-btn--white">
+              <i data-lucide="share-2"></i>
+              <span>Share</span>
+            </button>
+            <button type="button" id="printQuoteBtn" class="pill-btn pill-btn--white">
+              <i data-lucide="printer"></i>
+              <span>Print</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile-friendly scaled preview wrapper -->
+        <div class="a4-preview-viewport">
+          <div id="a4PreviewScaleBox" class="a4-scale-box">
+            <!-- Rendered dynamically from JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HISTORY VIEW ==================== -->
+      <section id="viewHistory" class="view-panel" aria-label="Saved Quotations History">
+        <article class="bento-card bento-card--white">
+          <div class="card-header">
+            <div>
+              <h2 class="section-heading">SAVED QUOTATIONS</h2>
+              <p id="historyCountLabel" class="card-hint">0 quotations stored offline</p>
+            </div>
+            <button type="button" id="newQuoteFromHistoryBtn" class="pill-btn pill-btn--dark pill-btn--sm">
+              <i data-lucide="plus"></i>
+              <span>New</span>
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="search" id="historySearchInput" class="pill-input pill-input--search"
+              placeholder="Search by client, number, project..." aria-label="Search saved quotations" />
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter quotations by category">
+            <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="website">Website</button>
+            <button type="button" class="filter-pill" data-filter="app">App</button>
+            <button type="button" class="filter-pill" data-filter="video">Video</button>
+          </div>
+        </article>
+
+        <div id="historyList" class="history-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Navigation Bar -->
+    <nav class="floating-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-item is-active" data-view="create">
+        <i data-lucide="file-edit"></i>
+        <span>Create</span>
+      </button>
+      <button type="button" class="nav-item" data-view="preview">
+        <i data-lucide="eye"></i>
+        <span>Preview</span>
+      </button>
+      <button type="button" class="nav-item" data-view="history">
+        <i data-lucide="folder-clock"></i>
+        <span>History</span>
+        <span id="navHistoryCount" class="nav-badge is-hidden">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Offscreen Fixed A4 Container for Reliable Mobile PDF & Print Rendering -->
+  <div id="a4PrintRoot" class="a4-print-root" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Offline-ready Local Vendor Libraries -->
+  <script src="vendor/lucide.min.js"></script>
+  <script src="vendor/html2canvas.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
