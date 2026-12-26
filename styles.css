@@ -930,17 +930,20 @@ textarea {
 }
 
 .a4-preview-viewport {
+  position: relative;
   width: 100%;
   overflow: hidden;
   border-radius: var(--radius-card);
   border: var(--border-thin);
   background: var(--surface-white);
   box-shadow: var(--shadow-subtle);
-  display: flex;
-  justify-content: center;
 }
 
 .a4-scale-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 794px;
   transform-origin: top left;
 }
 
@@ -949,6 +952,9 @@ textarea {
    Fixed 794px width ensures crisp A4 proportions regardless of phone screen!
    ========================================================================== */
 .a4-sheet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 794px;
   min-height: 1122px;
   background: #FFFFFF;
@@ -960,6 +966,38 @@ textarea {
   gap: 14px;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+}
+
+/* Layer 2: Centered Company Logo Watermark (8–12% opacity, preserved aspect ratio) */
+.a4-watermark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.12;
+}
+
+.a4-watermark img {
+  display: block;
+  width: 420px;
+  max-width: 60%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Layer 3: All Bill Content above Watermark */
+.a4-sheet > *:not(.a4-watermark) {
+  position: relative;
+  z-index: 2;
 }
 
 .a4-header {
@@ -1106,7 +1144,7 @@ textarea {
   border-radius: 18px;
   padding: 14px 16px;
   font-size: 12.5px;
-  background: #FFFFFF;
+  background: transparent;
 }
 
 .a4-notes-box h4 {
@@ -1460,11 +1498,25 @@ textarea {
   }
 
   .a4-sheet {
+    position: relative !important;
     width: 210mm !important;
     min-height: 296mm !important;
     padding: 11mm 12mm !important;
     margin: 0 !important;
     box-sizing: border-box !important;
+    background: #FFFFFF !important;
+  }
+
+  .a4-watermark {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1 !important;
+    opacity: 0.12 !important;
   }
 
   .a4-parties,

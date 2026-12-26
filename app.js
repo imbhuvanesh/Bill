@@ -651,6 +651,9 @@
 
     return `
       <div class="a4-sheet">
+        <div class="a4-watermark" aria-hidden="true">
+          <img src="${window.COMPANY_LOGO_DATA_URI || 'assets/company-logo.jpg'}" alt="" />
+        </div>
         <header class="a4-header">
           <div>
             <span class="a4-badge a4-badge--${tpl.badgeClass}">${escapeHTML(tpl.label)}</span>
@@ -766,7 +769,11 @@
     if (!availableWidth) return;
 
     const scale = Math.min(1, availableWidth / 794);
+    const scaledWidth = 794 * scale;
+    const offsetLeft = Math.max(0, (availableWidth - scaledWidth) / 2);
+
     scaleBox.style.width = '794px';
+    scaleBox.style.left = `${offsetLeft}px`;
     scaleBox.style.transform = `scale(${scale})`;
     const scaledHeight = sheet.offsetHeight * scale;
     viewport.style.height = `${Math.ceil(scaledHeight)}px`;
@@ -784,7 +791,10 @@
 
     if (viewName === 'preview') {
       renderPreview(state);
-      requestAnimationFrame(scaleA4Preview);
+      requestAnimationFrame(() => {
+        scaleA4Preview();
+        setTimeout(scaleA4Preview, 80);
+      });
     } else if (viewName === 'history') {
       renderHistory();
     }
@@ -814,6 +824,17 @@
     if (!window.html2canvas || !window.jspdf) {
       throw new Error('PDF libraries unavailable');
     }
+
+    const imgs = [...sheetEl.querySelectorAll('img')];
+    await Promise.all(
+      imgs.map((img) => {
+        if (img.complete) return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+        return new Promise((resolve) => {
+          img.onload = () => resolve();
+          img.onerror = () => resolve();
+        });
+      })
+    );
 
     const sheetHeight = Math.max(1123, sheetEl.scrollHeight);
     const canvas = await window.html2canvas(sheetEl, {
@@ -1363,6 +1384,9 @@
     });
 
     window.addEventListener('resize', scaleA4Preview);
+    if (window.ResizeObserver && els.a4PreviewViewport) {
+      new ResizeObserver(scaleA4Preview).observe(els.a4PreviewViewport);
+    }
   }
 
   /* -------------------- Bootstrap -------------------- */
@@ -1377,7 +1401,10 @@
     refreshIcons();
 
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker
+        .register('./sw.js')
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
     }
   }
 
